@@ -28,19 +28,11 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_managed_private_endpoints : (
-        length(v.subresource_name) == 0
-      )
-    ])
-    error_message = "[from networkValidate.PrivateLinkSubResourceName: invalid when len(value) != 0]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.synapse_managed_private_endpoints : (
         v.fully_qualified_domain_names == null || (alltrue([for x in v.fully_qualified_domain_names : length(x) > 0]))
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
