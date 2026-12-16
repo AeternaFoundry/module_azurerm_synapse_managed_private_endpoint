@@ -37,11 +37,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_managed_private_endpoints : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.target_resource_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_managed_private_endpoints : (
         v.fully_qualified_domain_names == null || (alltrue([for x in v.fully_qualified_domain_names : length(x) > 0]))
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
